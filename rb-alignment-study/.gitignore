@@ -1,0 +1,10 @@
+*.zip
+data/
+*.pkl
+__pycache__/
+week*.csv
+tracking*.csv
+plays.csv
+players.csv
+games.csv
+pffScoutingData.csv

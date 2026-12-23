@@ -1,0 +1,10 @@
+depth_bucket,width_bucket,route_rate,snaps
+In front of QB,Tight (<2.1 yds),0.658,380
+In front of QB,Middle (2.1-2.8),0.743,849
+In front of QB,Wide (2.8+),0.801,267
+Up to a foot behind,Tight (<2.1 yds),0.713,359
+Up to a foot behind,Middle (2.1-2.8),0.784,1268
+Up to a foot behind,Wide (2.8+),0.901,445
+A foot or more behind,Tight (<2.1 yds),0.73,267
+A foot or more behind,Middle (2.1-2.8),0.838,928
+A foot or more behind,Wide (2.8+),0.914,373
