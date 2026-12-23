@@ -7,6 +7,7 @@ The site is one page, `site/index.html`. Open it in a browser and it runs with n
 | Page | What it answers | Data |
 |---|---|---|
 | Opponent sheet | A one-page scouting sheet and game plan notes for any of the 32 teams | 2026 play-by-play and charting, 2025 coverages |
+| Self-scout | What an offense gives away by down, distance and look, and how often a defense could guess run or pass | 2022–26 play-by-play and charting |
 | Motion | Does the look give away run or pass? | 2025 and 2026 |
 | Routes | Which routes work against each coverage? | 2018 to 2025 |
 | Coverage | Does a defense play the coverage it shows? | 2021, weeks 1 to 8 |
@@ -16,12 +17,14 @@ The site is one page, `site/index.html`. Open it in a browser and it runs with n
 ## Code
 
 - `analysis/build_numbers.py` rebuilds every number on the Opponent sheet, Motion and Routes pages from public data, except the player-spacing numbers, which come from 2018 tracking.
+- `analysis/self_scout.py` builds the Self-scout page's plays and prints the checks quoted on it.
 - `analysis/coverage_disguise.py` runs the coverage study.
 - `rb-alignment-study/` is the running back study, with its own README.
 
 ```
 pip install pandas numpy
 python analysis/build_numbers.py
+python analysis/self_scout.py
 python analysis/coverage_disguise.py path/to/nfl-big-data-bowl-2023/
 ```
 
