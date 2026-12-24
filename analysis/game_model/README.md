@@ -1,12 +1,18 @@
 # Game model
 
-Run in this folder, in this order. `prep.py` expects nflverse `pbp_YYYY.csv.gz` files (2018 to 2026) in `data/`.
+Working scripts, kept as they ran. They read nflverse files from `d/` (`pbp_YYYY.csv.gz`, `inj_`, `ros_`, `dc_`, `sn_`, `ps_`, `games.csv`).
 
-1. `prep.py` loads the plays and finds the next score in each half.
-2. `train.py` fits expected points: a small neural net that predicts the next score.
-3. `dp.py` builds the late game from real drives, for exact score margins and two-point tries.
-4. `fit_win_prob.py` fits win probability and compares it with the public nflverse model. It trains on 2018-24 and tests on 2025-26.
-5. `test_epa_so_far.py` checks whether EPA so far adds anything beyond the score, time and spread. It didn't.
-6. `dec.py` fits field goals, punts and conversions, and writes `model.json`.
+**In-game chance to win**
+1. `prep.py` builds the plays, 2006 to 2026. `exp.py` fits expected points.
+2. `dp.py` plays the end of games out drive by drive. `ot.py` does overtime, with each season's rules.
+3. `fin2.py` and `fin3.py` train through 2024. `score.py` is the held-out test on 2025 and 2026.
+4. `ship.py` and `fin3.py` retrain on every season. `exportm.py` writes `model.json` for the browser.
 
-`engine.js` is the browser version. It gives the same numbers as the Python model.
+The model learned partly from nflverse's published win probabilities (`vegas_wp`), then adds backup quarterbacks and expected scoring. On held-out games it tied that model.
+
+**This week's games**
+1. `tm.py` rates teams and quarterbacks. `inj.py` measures what players out cost. `qbv.py` checks quarterback changes.
+2. `proj.py` projects players and tests them against a last-5-games average.
+3. `week.py` writes `site/g/week.json`. `sim.js` plays the games.
+
+**Replays:** `replay.py` writes one file per week to `site/g/`.
