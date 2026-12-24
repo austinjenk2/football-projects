@@ -6,6 +6,7 @@ The site is one page, `site/index.html`. Open it in a browser and it runs with n
 
 | Page | What it answers | Data |
 |---|---|---|
+| Game model | Win probability, EPA and 4th down calls after every play, for real games or ones you chart | Trained on 2018–24, tested on 2025–26 |
 | Opponent sheet | A one-page scouting sheet and game plan notes for any of the 32 teams | 2026 play-by-play and charting, 2025 coverages |
 | Self-scout | What an offense gives away by down, distance and look, and how often a defense could guess run or pass | 2022–26 play-by-play and charting |
 | Charting | Tap-to-chart tool for any game. Works out the next down and spot, saves to CSV and fills in the self-scout sheet | Your own plays, kept in your browser |
